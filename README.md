@@ -1,8 +1,7 @@
 # RusAdmin 🇷🇺
 
-CLI-агент для системных администраторов с российской спецификой.
+CLI-агент для системных администраторов с российской спецификой:
 
-Аналог [scripy.dev](https://scripy.dev/), но адаптирован под российские реалии:
 - Astra Linux, РОСА, ALT Linux
 - PostgresPro, ClickHouse
 - Yandex Cloud, VK Cloud, Selectel
