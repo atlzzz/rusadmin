@@ -1,0 +1,322 @@
+/* RusAdmin TUI — Современный стиль */
+
+/* ====== ГЛОБАЛЬНЫЕ ====== */
+* {
+    scrollbar-color: $primary 60%;
+    scrollbar-color-hover: $primary 80%;
+    scrollbar-color-active: $primary;
+    scrollbar-background: $surface-darken-2;
+}
+
+#app-container {
+    layout: vertical;
+    width: 100%;
+    height: 100%;
+}
+
+/* ====== HEADER ====== */
+#app-header {
+    dock: top;
+    height: 3;
+    background: $surface-darken-3;
+    color: $text;
+    content-align: center middle;
+    text-style: bold;
+    border-bottom: solid $primary;
+}
+
+/* ====== TABS ====== */
+Tabs {
+    dock: top;
+    height: 1;
+    background: $surface-darken-2;
+}
+
+Tabs > .tab--list {
+    align: center top;
+}
+
+/* ====== MAIN CONTENT ====== */
+#content {
+    layout: horizontal;
+    width: 100%;
+    height: 1fr;
+}
+
+/* ====== SIDEBAR ====== */
+#sidebar {
+    width: 28;
+    min-width: 24;
+    max-width: 36;
+    background: $surface-darken-3;
+    border-right: solid $primary 40%;
+    layout: vertical;
+}
+
+#sidebar-header {
+    height: 2;
+    content-align: center middle;
+    text-style: bold;
+    color: $primary-lighten-2;
+    border-bottom: solid $primary 30%;
+}
+
+#history-tree {
+    width: 100%;
+    height: 1fr;
+    padding: 0 1;
+}
+
+#sidebar-footer {
+    height: auto;
+    padding: 1;
+    border-top: solid $primary 30%;
+    background: $surface-darken-2;
+}
+
+#sidebar-footer Static {
+    width: 100%;
+    text-align: center;
+}
+
+/* ====== CHAT ====== */
+#chat-pane {
+    width: 1fr;
+    layout: vertical;
+}
+
+#chat-messages {
+    width: 100%;
+    height: 1fr;
+    overflow-y: scroll;
+    padding: 1 2;
+}
+
+/* Сообщение пользователя */
+.user-msg {
+    width: 100%;
+    margin: 1 0;
+    padding: 1 2;
+    background: $primary 15%;
+    border-left: solid $primary 80%;
+}
+
+.user-msg .msg-header {
+    color: $primary-lighten-2;
+    text-style: bold;
+    margin-bottom: 1;
+}
+
+/* Сообщение агента */
+.agent-msg {
+    width: 100%;
+    margin: 1 0;
+    padding: 1 2;
+    background: $surface-darken-1;
+    border-left: solid $success 60%;
+}
+
+.agent-msg .msg-header {
+    color: $success-lighten-2;
+    text-style: bold;
+    margin-bottom: 1;
+}
+
+/* Мысли агента */
+.agent-thought {
+    width: 100%;
+    margin: 0 0 0 2;
+    padding: 0 1;
+    border-left: solid $warning 40%;
+    color: $text-muted;
+}
+
+.agent-thought .thought-label {
+    color: $warning;
+    text-style: italic;
+    margin-bottom: 1;
+}
+
+/* Инструмент */
+.agent-tool {
+    width: 100%;
+    margin: 0 0 0 2;
+    padding: 0 1;
+    border-left: solid $accent 40%;
+    color: $text-muted;
+}
+
+.agent-tool .tool-name {
+    color: $accent;
+    text-style: bold;
+    margin-bottom: 1;
+}
+
+/* Блок кода/команды */
+.code-block {
+    background: $surface-darken-3;
+    border: solid $primary 30%;
+    padding: 1 2;
+    margin: 1 0;
+}
+
+/* Предупреждения */
+.warning-block {
+    background: $warning 15%;
+    border-left: solid $warning;
+    padding: 1;
+    margin: 1 0;
+}
+
+/* ====== INPUT BAR ====== */
+#input-bar {
+    height: auto;
+    dock: bottom;
+    padding: 1 2;
+    background: $surface-darken-2;
+    border-top: solid $primary 50%;
+    layout: horizontal;
+}
+
+#chat-input {
+    width: 1fr;
+    padding: 0 1;
+}
+
+#send-btn {
+    width: 10;
+    min-width: 8;
+}
+
+/* ====== STATUS BAR ====== */
+#status-bar {
+    height: 1;
+    dock: bottom;
+    background: $primary-darken-3;
+    color: $text;
+    padding: 0 1;
+    text-style: bold;
+}
+
+/* ====== FOOTER ====== */
+Footer {
+    dock: bottom;
+    height: 1;
+}
+
+/* ====== AGENT SCREEN ====== */
+#agent-container {
+    layout: vertical;
+    width: 100%;
+    height: 100%;
+}
+
+#agent-input-panel {
+    height: auto;
+    padding: 1 2;
+    layout: horizontal;
+    background: $surface-darken-2;
+    border-bottom: solid $primary 30%;
+}
+
+#agent-task-input {
+    width: 1fr;
+}
+
+#agent-buttons {
+    width: auto;
+    layout: horizontal;
+}
+
+#agent-buttons Button {
+    margin-left: 1;
+}
+
+/* Agent tabs */
+TabbedContent {
+    width: 100%;
+    height: 1fr;
+}
+
+#plan-display,
+#steps-tree,
+#agent-output {
+    width: 100%;
+    height: 100%;
+    padding: 1;
+}
+
+#agent-status {
+    height: 1;
+    background: $success-darken-3;
+    color: $text;
+    text-style: bold;
+    padding: 0 1;
+    content-align: center middle;
+}
+
+/* ====== SPINNER ====== */
+#thinking-spinner {
+    width: 1fr;
+    height: 3;
+    content-align: center middle;
+    color: $primary;
+    text-style: italic;
+}
+
+/* ====== WELCOME ====== */
+#welcome {
+    width: 100%;
+    height: 100%;
+    content-align: center middle;
+    text-align: center;
+    color: $text-muted;
+}
+
+#welcome .title {
+    text-style: bold;
+    color: $primary-lighten-2;
+}
+
+#welcome .subtitle {
+    color: $text-muted;
+}
+
+/* ====== CONFIRM DIALOG ====== */
+#confirm-dialog {
+    width: 80%;
+    height: auto;
+    padding: 2;
+    background: $surface;
+    border: solid $primary;
+}
+
+#confirm-dialog #step-title {
+    text-style: bold;
+    margin-bottom: 1;
+}
+
+#confirm-dialog #step-command {
+    background: $surface-darken-2;
+    padding: 1;
+    margin: 1 0;
+}
+
+#confirm-buttons {
+    layout: horizontal;
+    margin-top: 1;
+}
+
+#confirm-buttons Button {
+    width: 1fr;
+    margin: 0 1;
+}
+
+/* ====== SCROLLBAR ====== */
+ScrollBar {
+    background: $surface-darken-2;
+}
+
+ScrollBar > .vertical {
+    background: $surface-darken-2;
+}

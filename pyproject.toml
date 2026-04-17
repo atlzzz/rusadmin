@@ -1,0 +1,78 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "rusadmin"
+version = "0.1.0"
+description = "CLI-агент для сисадминов с российской спецификой"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+keywords = ["cli", "sysadmin", "russia", "astra", "cryptopro", "automation"]
+authors = [
+    { name = "Your Name", email = "your@email.ru" }
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    "typer>=0.9.0",
+    "rich>=13.0.0",
+    "textual>=0.47.0",
+    "httpx>=0.25.0",
+    "pydantic>=2.0.0",
+    "pydantic-settings>=2.0.0",
+    "click>=8.1.0",
+    "shellingham>=1.5.0",
+    "prompt-toolkit>=3.0.0",
+    "pyyaml>=6.0",
+    "pyperclip>=1.8.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0",
+    "black>=23.0.0",
+    "ruff>=0.1.0",
+    "mypy>=1.5.0",
+]
+local = [
+    "ollama>=0.1.0",
+]
+
+[project.scripts]
+rusadmin = "rusadmin.cli:main"
+ra = "rusadmin.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/yourusername/rusadmin"
+Repository = "https://github.com/yourusername/rusadmin"
+Issues = "https://github.com/yourusername/rusadmin/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rusadmin"]
+include = ["src/rusadmin/tui/*.tcss"]
+
+[tool.black]
+line-length = 100
+target-version = ["py39", "py310", "py311", "py312"]
+
+[tool.ruff]
+line-length = 100
+select = ["E", "F", "I", "W", "UP", "B", "C4", "SIM"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.9"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
